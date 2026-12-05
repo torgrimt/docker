@@ -1,0 +1,13 @@
+services:
+  isponsorblocktv:
+    image: ghcr.io/dmunozv04/isponsorblocktv:v2.11.0
+    container_name: isponsorblocktv
+    restart: unless-stopped
+    # The YouTube-for-TV client is reached over SSDP/DIAL on the local LAN, so
+    # the container needs the host's layer-2 view instead of a bridge network.
+    network_mode: host
+    # Run as the owning user (uid/gid 1000): ./data stays his, and nothing the
+    # app writes lands root-owned in his home.
+    user: "1000:1000"
+    volumes:
+      - ./data:/app/data
