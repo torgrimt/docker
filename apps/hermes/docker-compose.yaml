@@ -7,6 +7,7 @@ services:
     ports:
       - "8642:8642" # Gateway API
       - "9119:9119" # Web-dashboard
+      - "9120:9120" # Webapp (Hermes Mobile)
     volumes:
       - ./hermes:/opt/data
     environment:
