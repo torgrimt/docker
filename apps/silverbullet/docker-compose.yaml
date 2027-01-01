@@ -1,0 +1,26 @@
+# SilverBullet: shared markdown knowledge base for the household.
+#
+# Pages are plain .md files under ./data (gitignored, host-local state).
+# The first start runs a setup wizard that creates the admin account; v3 has no
+# SB_USER variable, accounts, spaces and per-member access are managed in the
+# Dashboard at the site root.
+#
+# The tag is pinned so Renovate can bump it. The `-slim` variant leaves Chromium
+# and the headless runtime API (/.runtime) out of the image; this stack does not
+# use either.
+services:
+  silverbullet:
+    image: ghcr.io/silverbulletmd/silverbullet:3.0.1-slim
+    container_name: silverbullet
+    restart: unless-stopped
+    ports:
+      # All host addresses: LAN access, plus 127.0.0.1 for `tailscale serve`.
+      - "3000:3000"
+    environment:
+      - SB_HOSTNAME=0.0.0.0
+      - SB_PORT=3000
+      # Run as torgrimt (1000:1000) so the markdown files stay editable on the host.
+      - PUID=1000
+      - PGID=1000
+    volumes:
+      - ./data:/data
